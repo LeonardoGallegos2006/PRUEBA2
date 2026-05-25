@@ -1,0 +1,36 @@
+﻿@model List<SimuT3.Models.PedidoViewModel>
+
+<h2>Consulta de Pedidos por Año</h2>
+
+@using (Html.BeginForm())
+{
+    <p>
+        Año:
+        <input type="number" name="anio" required />
+        <input type="submit" value="Consultar" />
+    </p>
+}
+
+@if (Model.Count > 0)
+{
+    <table border="1">
+        <tr>
+            <th>ID Pedido</th>
+            <th>Fecha</th>
+            <th>Empleado</th>
+            <th>Dirección</th>
+            <th>Ciudad</th>
+        </tr>
+
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.IdPedido</td>
+                <td>@p.FechaPedido.ToShortDateString()</td>
+                <td>@p.Empleado</td>
+                <td>@p.Direccion</td>
+                <td>@p.Ciudad</td>
+            </tr>
+        }
+    </table>
+}

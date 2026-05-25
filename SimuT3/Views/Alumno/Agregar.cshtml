@@ -1,0 +1,17 @@
+﻿@model SimuT3.Models.Alumno
+
+<h2>Agregar Alumno</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <p style="color:red">@ViewBag.Mensaje</p>
+}
+
+@using (Html.BeginForm())
+{
+    <p>DNI: @Html.TextBoxFor(m => m.Dni)</p>
+    <p>Nombre: @Html.TextBoxFor(m => m.Nombre)</p>
+    <p>Edad: @Html.TextBoxFor(m => m.Edad)</p>
+
+    <input type="submit" value="Guardar" />
+}

@@ -1,0 +1,41 @@
+﻿@model List<SimuT3.Models.Alumno>
+
+<h2>Listado de Alumnos</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div id="msg">@TempData["Mensaje"]</div>
+}
+
+<p>
+    @Html.ActionLink("Agregar Alumno", "Agregar") |
+    @Html.ActionLink("Serializar", "Serializar")
+</p>
+
+<table border="1">
+    <tr>
+        <th>DNI</th>
+        <th>Nombre</th>
+        <th>Edad</th>
+        <th>Acción</th>
+    </tr>
+
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Dni</td>
+            <td>@a.Nombre</td>
+            <td>@a.Edad</td>
+            <td>
+                @Html.ActionLink("Eliminar", "Eliminar", new { dni = a.Dni })
+            </td>
+        </tr>
+    }
+</table>
+
+<script>
+    setTimeout(() => {
+        let msg = document.getElementById("msg");
+        if (msg) msg.style.display = "none";
+    }, 5000);
+</script>
